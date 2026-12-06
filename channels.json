@@ -44,5 +44,10 @@
     "id": "09",
     "name": "Ecuador TV",
     "url": "https://video-eu1.streamerr.co/hls/s64029a8fdf/live.m3u8"
+  },
+  {
+    "id": "10",
+    "name": "TV Oro",
+    "url": "http://45.187.0.19:9090/tvusa/index.m3u8"
   }
 ]
