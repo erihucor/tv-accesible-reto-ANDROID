@@ -32,27 +32,17 @@
   },
   {
     "id": "07",
-    "name": "Ecuador TV",
-    "url": "https://video-eu1.streamerr.co/hls/s64029a8fdf/live.m3u8"
+    "name": "RTS",
+    "url": "http://157.100.248.242:8080/RTSHD/index.m3u8"
   },
   {
     "id": "08",
-    "name": "RTS",
-    "url": "https://d2h2wh04y3aqtb.cloudfront.net/hls/8v2lejdra382/3_4/index.m3u8"
-  },
-  {
-    "id": "09",
     "name": "TVC",
     "url": "http://157.100.248.242:8080/TVCHD/index.m3u8"
   },
   {
-    "id": "10",
-    "name": "El Chavo del 8",
-    "url": "https://live20.bozztv.com/giatvplayout7/giatv-211465/playlist.m3u8"
-  },
-  {
-    "id": "11",
-    "name": "PlutoTV - Novelas",
-    "url": "http://157.100.248.242:8080/TeleamazonasHD2/index.m3u8"
+    "id": "09",
+    "name": "Ecuador TV",
+    "url": "https://video-eu1.streamerr.co/hls/s64029a8fdf/live.m3u8"
   }
 ]
