@@ -54,5 +54,10 @@
     "id": "11",
     "name": "Telemar",
     "url": "https://cloudpro.servidoresdestream.com:8081/8020/index.m3u8"
+  },
+  {
+    "id": "12",
+    "name": "Lore TV",
+    "url": "https://loretotv.moxapps.shop/live/QFM7KYOlxWd47ybXB3Z1u2P13Py1/index.m3u8"
   }
 ]
