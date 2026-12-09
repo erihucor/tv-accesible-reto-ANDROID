@@ -2,7 +2,7 @@
 
 ## [1.3.1] - 2026-12-09
 ### Added
-- Automatically refresh the channel list every minute while the app is active, keeping the current channel selected when it remains available.
+- Add loading channel & new UI.
 
 ## [1.3.0] - 2026-10-15
 ### Added
