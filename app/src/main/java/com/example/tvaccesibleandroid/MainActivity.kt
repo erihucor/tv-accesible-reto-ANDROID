@@ -54,20 +54,13 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Row
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronLeft
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material3.Icon
-import androidx.compose.foundation.layout.Arrangement
-
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.PlayerConstants
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import android.view.KeyEvent
+import androidx.compose.ui.Alignment
 import java.io.IOException
 import org.json.JSONException
 
@@ -259,6 +252,13 @@ fun VideoPlayer(
     val streamUrl = source?.url.orEmpty()
     val sourceType = source?.type ?: ChannelType.STREAM
     var channelUnavailable by remember(channel.id) { mutableStateOf(false) }
+    var showChannelDetails by remember(channel.id) { mutableStateOf(true) }
+
+    LaunchedEffect(channel.id) {
+        showChannelDetails = true
+        delay(7_000L)
+        showChannelDetails = false
+    }
 
     fun tryNextSource(): Boolean {
         return if (currentSourceIndex < channel.sources.lastIndex) {
@@ -357,54 +357,55 @@ fun VideoPlayer(
                             this.player = player
                             useController = false
                             setBackgroundColor(android.graphics.Color.BLACK)
+                            findViewById<android.view.View>(androidx.media3.ui.R.id.exo_shutter)
+                                ?.setBackgroundResource(R.drawable.carga)
+
                         }
                     }
                 )
             }
 
-            Row(
+
+            if (showChannelDetails) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(16.dp)
+                        .background(
+                            color = Color.Black.copy(alpha = 0.6f),
+                            shape = RoundedCornerShape(8.dp)
+                        )
+                        .padding(horizontal = 12.dp, vertical = 8.dp)
+                ) {
+                    Text(
+                        text = channel.name,
+                        color = Color.White,
+                        fontSize = 50.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1
+                    )
+                }
+            }
+
+            Box(
                 modifier = Modifier
                     .align(Alignment.BottomStart)
-                    .fillMaxWidth()
-                    .padding(16.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                    
-                ) {
-                
-                Box(
-                    modifier = Modifier
-                        .background(
-                            color = Color.Black.copy(alpha = 0.6f),
-                            shape = RoundedCornerShape(8.dp)
-                            )
-                        .padding(horizontal = 12.dp, vertical = 8.dp)
-                        ) {
-                            Text(
-                                text = channel.id,
-                                color = Color.White,
-                                fontSize = 35.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                maxLines = 1
-                            )
-                        }
-
-                Box(
-                    modifier = Modifier
-                        .background(
-                            color = Color.Black.copy(alpha = 0.6f),
-                            shape = RoundedCornerShape(8.dp)
-                            )
-                        .padding(horizontal = 12.dp, vertical = 8.dp)
-                    ) {
-                        Text(
-                            text = channel.name,
-                            color = Color.White,
-                            fontSize = 35.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            maxLines = 1
-                            )
-                    }
+                    .padding(16.dp)
+                    .background(
+                        color = Color.Black.copy(alpha = 0.6f),
+                        shape = RoundedCornerShape(8.dp)
+                    )
+                    .padding(horizontal = 12.dp, vertical = 8.dp)
+            ) {
+                Text(
+                    text = channel.id,
+                    color = Color.White,
+                    fontSize = 35.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1
+                )
             }
+
 
             val (backgroundColor, displayText) = when (sourceType) {
                 ChannelType.YOUTUBE -> Pair(
@@ -417,24 +418,26 @@ fun VideoPlayer(
                 )
             }
 
-            Box(
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    .padding(16.dp)
-                    .background(
-                        backgroundColor,
-                        RoundedCornerShape(2.dp)
+            if (showChannelDetails) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(16.dp)
+                        .background(
+                            backgroundColor,
+                            RoundedCornerShape(2.dp)
+                        )
+                        .padding(horizontal = 12.dp, vertical = 8.dp)
+                ) {
+                    Text(
+                        text = displayText,
+                        color = Color.White,
+                        fontSize = 22.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
                     )
-                    .padding(horizontal = 12.dp, vertical = 8.dp)
-            ) {
-                Text(
-                    text = displayText,
-                    color = Color.White,
-                    fontSize = 22.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
+                }
             }
 
             Row(modifier = Modifier.fillMaxSize()) {
