@@ -357,6 +357,9 @@ fun VideoPlayer(
                             this.player = player
                             useController = false
                             setBackgroundColor(android.graphics.Color.BLACK)
+                            findViewById<android.view.View>(androidx.media3.ui.R.id.exo_shutter)
+                                ?.setBackgroundResource(R.drawable.carga)
+
                         }
                     }
                 )
