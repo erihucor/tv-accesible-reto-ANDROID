@@ -160,6 +160,12 @@ class MainActivity : ComponentActivity() {
         setContent {
 
             val currentChannel = channels.getOrNull(currentIndex)
+            var showWelcomeScreen by remember { mutableStateOf(true) }
+
+            LaunchedEffect(Unit) {
+                delay(1_000)
+                showWelcomeScreen = false
+            }
 
             // Oculta status bar y navegación en Compose
             SideEffect {
@@ -180,7 +186,14 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            if (currentChannel != null) {
+            if (showWelcomeScreen) {
+                Image(
+                    painter = painterResource(R.drawable.initial_screen),
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop
+                )
+            } else if (currentChannel != null) {
                 VideoPlayer(
                     channel = currentChannel,
                     onNextChannel = goToNextChannel,
