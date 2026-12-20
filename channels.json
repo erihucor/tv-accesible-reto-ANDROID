@@ -1,34 +1,34 @@
 [
   {
     "id": "01",
+    "name": "Ecuavisa GUAYAQUIL",
+    "url": "https://dai.google.com/linear/hls/event/GyPkTVDZSXGhpOvxPK7m2g/master.m3u8"
+  },
+  {
+    "id": "02",
+    "name": "Ecuavisa QUITO",
+    "url": "https://jireh-8-hls-video-us-isp.dps.live/hls-video/c54ac2799874375c81c1672abb700870537c5223/ecuavisa/ecuavisa.smil/ecuavisa/livestream0/chunks.m3u8?dpssid=b213779049306a876e85ad00b&sid=ba5t1l1xb26747018686a876e85ad009&ndvc=1"
+  },
+  {
+    "id": "03",
+    "name": "Teleamazonas QUITO",
+    "url": "http://157.100.248.242:8080/TeleamazonasHD/index.m3u8"
+  },
+  {
+    "id": "04",
     "name": "Oromar",
     "url" : "https://stream.oromar.tv/hls/oromartv_hi/index.m3u8"
   },
   {
-    "id": "02",
+    "id": "05",
     "name": "BLN FINAL 2026",
     "url": "https://www.youtube.com/watch?v=ZbhJI4p3gmw",
     "type": "YOUTUBE"
   },
   {
-    "id": "03",
+    "id": "06",
     "name": "Oromar Internacional",
     "url" : "https://stream.oromar.tv/hls/camriva/index.m3u8"
-  },
-    {
-    "id": "04",
-    "name": "Ecuavisa GUAYAQUIL",
-    "url": "https://dai.google.com/linear/hls/event/GyPkTVDZSXGhpOvxPK7m2g/master.m3u8"
-  },
-  {
-    "id": "05",
-    "name": "Ecuavisa QUITO",
-    "url": "https://jireh-8-hls-video-us-isp.dps.live/hls-video/c54ac2799874375c81c1672abb700870537c5223/ecuavisa/ecuavisa.smil/ecuavisa/livestream0/chunks.m3u8?dpssid=b213779049306a876e85ad00b&sid=ba5t1l1xb26747018686a876e85ad009&ndvc=1"
-  },
-  {
-    "id": "06",
-    "name": "Teleamazonas QUITO",
-    "url": "http://157.100.248.242:8080/TeleamazonasHD/index.m3u8"
   },
   {
     "id": "07",
@@ -64,10 +64,5 @@
     "id": "13",
     "name": "TNT Channel",
     "url": "https://cdnbarinas.tvzamora.com/tnthd/index.m3u8"
-  },
-    {
-    "id": "14",
-    "name": "Cine Canal",
-    "url": "https://cdnbarinas.tvzamora.com/cinecanal/index.m3u8"
   }
 ]
